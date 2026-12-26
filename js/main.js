@@ -60,23 +60,49 @@ function setLanguage(lang) {
 }
 
 function updatePlaceholders(lang) {
+  const divisionSelect = document.getElementById('division');
   const companyInput = document.getElementById('company');
   const nameInput = document.getElementById('name');
   const emailInput = document.getElementById('email');
   const messageInput = document.getElementById('message');
 
-  const placeholders = {
+  const divisionOptions = {
     zh: {
-      company: '例如：晉昌開發集團',
-      name: '例如：張經理',
-      email: 'jcdevsupport@jinchangdev.com',
-      message: '請簡述資產類別、規模及合作意向...'
+      '': '請選擇合作領域',
+      'vietnam-ai-dc': '1. 越南 AI 資料中心開發與算力合作',
+      'asset-restructuring': '2. 亞太跨境資產重組與資本結構',
+      'silica-supply-chain': '3. 亞太高純度矽砂採購與供應鏈合作',
+      'other': '4. 其他機構合作諮詢'
     },
     en: {
-      company: 'e.g. Jin Chang Development Group',
+      '': 'Select Area of Inquiry',
+      'vietnam-ai-dc': '1. Vietnam AI Data Center Development & Compute Partnership',
+      'asset-restructuring': '2. Asia-Pacific Cross-Border Asset Restructuring & Capital Structuring',
+      'silica-supply-chain': '3. Asia-Pacific High-Purity Silica Sand Procurement & Supply Chain',
+      'other': '4. Other Institutional Inquiries'
+    }
+  };
+
+  if (divisionSelect) {
+    Array.from(divisionSelect.options).forEach(opt => {
+      if (divisionOptions[lang] && divisionOptions[lang][opt.value] !== undefined) {
+        opt.textContent = divisionOptions[lang][opt.value];
+      }
+    });
+  }
+
+  const placeholders = {
+    zh: {
+      company: '例如：晉昌集團',
+      name: '例如：張經理',
+      email: 'jcdevsupport@jinchangdev.com',
+      message: '請簡述合作領域（AI 資料中心開發／跨境資產重組／高純度矽砂供應鏈）、需求規格與合作意向...'
+    },
+    en: {
+      company: 'e.g. Jin Chang Group',
       name: 'e.g. Director Lin',
       email: 'jcdevsupport@jinchangdev.com',
-      message: 'Please briefly describe the asset type, scale, and intent...'
+      message: 'Please briefly describe your area of inquiry (AI Data Center / Asset Restructuring / Silica Supply Chain), specifications, and intent...'
     }
   };
 
@@ -215,7 +241,8 @@ function initContactForm() {
   // Bind input events
   inputs.forEach(input => {
     input.addEventListener('blur', () => validateField(input));
-    input.addEventListener('input', () => {
+    const eventName = input.tagName === 'SELECT' ? 'change' : 'input';
+    input.addEventListener(eventName, () => {
       if (input.value.trim() !== '') {
         const group = input.parentElement;
         group.classList.remove('has-error');

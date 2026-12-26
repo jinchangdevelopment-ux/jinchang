@@ -2135,4 +2135,224 @@ section {
   font-size: 0.9em;
 }
 
+/* ==========================================================================
+   19. Business Divisions & Operational / Synergy Matrices
+   ========================================================================== */
+.divisions-section {
+  margin-top: 80px;
+  padding-top: 60px;
+  border-top: 1px solid var(--border-color);
+}
+
+.divisions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-top: 40px;
+}
+
+@media (max-width: 992px) {
+  .divisions-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}
+
+.division-card {
+  padding: 36px 32px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+  overflow: hidden;
+  transition: all var(--transition-fast);
+}
+
+.division-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 0;
+  background-color: var(--primary);
+  transition: height var(--transition-fast);
+}
+
+.division-card:hover {
+  border-color: rgba(195, 20, 47, 0.45);
+  background-color: var(--bg-surface-opaque);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.division-card:hover::before {
+  height: 100%;
+}
+
+.division-num {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--primary);
+  text-transform: uppercase;
+}
+
+.division-title {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-main);
+  line-height: 1.4;
+}
+
+.division-positioning {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-main);
+  padding-left: 12px;
+  border-left: 2px solid var(--primary);
+  line-height: 1.5;
+}
+
+.division-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+.division-bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.division-bullets li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+.division-bullets li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 6px;
+  height: 6px;
+  background-color: var(--primary);
+  border-radius: 1px;
+}
+
+.division-bullets li strong {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.division-link {
+  margin-top: auto;
+  padding-top: 12px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.division-link:hover {
+  color: var(--text-main);
+}
+
+/* Matrix Table Section */
+.matrix-section {
+  margin-top: 80px;
+  padding-top: 60px;
+  border-top: 1px solid var(--border-color);
+}
+
+.matrix-table-wrapper {
+  margin-top: 36px;
+  overflow-x: auto;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+}
+
+.matrix-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.matrix-table thead {
+  background-color: rgba(195, 20, 47, 0.14);
+  border-bottom: 2px solid var(--primary);
+}
+
+.matrix-table th {
+  padding: 16px 18px;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-main);
+  border-right: 1px solid var(--border-color);
+}
+
+.matrix-table th:last-child {
+  border-right: none;
+}
+
+.matrix-table td {
+  padding: 16px 18px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+  vertical-align: top;
+}
+
+.matrix-table td:last-child {
+  border-right: none;
+}
+
+.matrix-table tbody tr:nth-child(even) {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.matrix-table tbody tr:hover {
+  background-color: rgba(195, 20, 47, 0.05);
+}
+
+.matrix-table td:first-child {
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+/* Dark-mode select styling for Contact Form */
+select.form-input-styled {
+  background-color: var(--bg-base);
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+select.form-input-styled option {
+  background-color: var(--bg-base);
+  color: var(--text-main);
+}
+
 
